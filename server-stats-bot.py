@@ -59,22 +59,26 @@ def _load_tz(name):
         return timezone.utc, "UTC"
 
 
-# Force IPv4 for urllib connections (avoids stalls on dual-stack hosts with broken IPv6 routes).
-_orig_getaddrinfo = socket.getaddrinfo
+# Network settings (optional).
+# Set TG_FORCE_IPV4=false to allow dual-stack IPv4/IPv6 fallback to api.telegram.org.
+GATEWAY_IP = os.environ.get("GATEWAY_IP", "").strip()
+TG_FORCE_IPV4 = os.environ.get("TG_FORCE_IPV4", "true").strip().lower() not in ("0", "false", "no", "off")
 
+if TG_FORCE_IPV4:
+    # Force IPv4 for urllib connections (avoids stalls on dual-stack hosts with broken IPv6 routes).
+    _orig_getaddrinfo = socket.getaddrinfo
 
-def _ipv4_getaddrinfo(host, port, family=0, type=0, proto=0, flags=0):
-    return _orig_getaddrinfo(
-        host,
-        port,
-        socket.AF_INET if family == 0 else family,
-        type,
-        proto,
-        flags,
-    )
+    def _ipv4_getaddrinfo(host, port, family=0, type=0, proto=0, flags=0):
+        return _orig_getaddrinfo(
+            host,
+            port,
+            socket.AF_INET if family == 0 else family,
+            type,
+            proto,
+            flags,
+        )
 
-
-socket.getaddrinfo = _ipv4_getaddrinfo
+    socket.getaddrinfo = _ipv4_getaddrinfo
 
 # Required Telegram credentials (provided via EnvironmentFile / environment).
 TG_BOT_TOKEN = os.environ["TG_BOT_TOKEN"].strip()

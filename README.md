@@ -152,6 +152,8 @@ Send `/start` to your bot in Telegram!
 | `SECONDARY_DISK_PATHS` | No | `/` | Comma-separated mount paths on the secondary host |
 | `BOT_TIMEZONE` | No | `UTC` | IANA timezone for card timestamps (e.g. `Asia/Kolkata`, `America/New_York`) |
 | `APPS_CONFIG` | No | `/etc/server-stats-bot-apps.json` | Path to Quick Apps & SMB JSON file |
+| `GATEWAY_IP` | No | *(blank)* | Optional custom router/gateway LAN IP (e.g. if your router doesn't use `.1`) |
+| `TG_FORCE_IPV4` | No | `true` | Force IPv4 for Telegram API calls; set `false` for dual-stack IPv4/IPv6 fallback |
 | `LIVE_REFRESH_SEC` | No | `2` | Live auto-refresh interval in seconds (min `1.5`) |
 | `LIVE_MAX_TICKS` | No | `150` | Max edits before live mode auto-stops |
 | `LIVE_MAX_SEC` | No | `305` | Max duration (seconds) before live mode auto-stops |
@@ -215,7 +217,7 @@ Send `/start` to your bot in Telegram!
 
 ## Troubleshooting
 
-- **Bot logs `getUpdates error` / timeouts:** Check outbound HTTPS to `api.telegram.org:443`. IPv4 is already forced to bypass broken IPv6 routes.
+- **Bot logs `getUpdates error` / `[Errno 113] No route to host`:** Check outbound HTTPS to `api.telegram.org:443`. If you changed your router's LAN IP (custom `GATEWAY_IP`), update the static default route (`default via ...`) and DNS in `/etc/netplan/*.yaml` on each server and run `sudo netplan apply`. If IPv6 works while IPv4 is down, set `TG_FORCE_IPV4=false` to allow dual-stack fallback.
 - **Telegram `429 Retry-After` warnings in Live mode:** Normal when editing cards very frequently; the bot automatically backs off using Telegram's `retry_after` value. Increase `LIVE_REFRESH_SEC` to `3`–`5` if you see frequent rate limits.
 - **Secondary server shows `OFFLINE`:** Test the exact `ssh -o BatchMode=yes ...` command as `YOUR_LINUX_USER` (not `root`) to confirm the SSH key and `known_hosts` exist for that user.
 - **Containers missing or actions fail:** Verify `YOUR_LINUX_USER` belongs to the `docker` group and restart the service (`sudo systemctl restart server-stats-bot.service`).
