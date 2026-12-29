@@ -1,0 +1,49 @@
+{
+  "notes": "Replace these placeholder URLs and SMB paths with your own server addresses.",
+  "apps": [
+    {
+      "name": "Media Server",
+      "label": "🎬 Media Server",
+      "host": "server2",
+      "lan_url": "http://YOUR_SERVER2_LAN_IP:8096",
+      "ts_url": "https://your-server2.your-tailnet.ts.net"
+    },
+    {
+      "name": "Requests",
+      "label": "🎯 Requests",
+      "host": "server2",
+      "lan_url": "http://YOUR_SERVER2_LAN_IP:5055",
+      "ts_url": "https://your-server2.your-tailnet.ts.net:5056"
+    },
+    {
+      "name": "Music",
+      "label": "🎵 Music",
+      "host": "server2",
+      "lan_url": "http://YOUR_SERVER2_LAN_IP:4533",
+      "ts_url": "https://your-server2.your-tailnet.ts.net:4534"
+    },
+    {
+      "name": "Dashboard",
+      "label": "🏠 Dashboard",
+      "host": "server1",
+      "lan_url": "http://YOUR_SERVER1_LAN_IP:80",
+      "ts_url": "http://YOUR_SERVER1_TAILSCALE_IP:80"
+    }
+  ],
+  "smb": [
+    {
+      "name": "SMB Media",
+      "host": "server2",
+      "lan_path": "\\\\YOUR_SERVER2_LAN_IP\\Media",
+      "ts_path": "\\\\YOUR_SERVER2_TAILSCALE_IP\\Media",
+      "note": "user: <smb-user>"
+    },
+    {
+      "name": "SMB Storage",
+      "host": "server1",
+      "lan_path": "\\\\YOUR_SERVER1_LAN_IP\\Storage",
+      "ts_path": "\\\\YOUR_SERVER1_TAILSCALE_IP\\Storage",
+      "note": "user: <smb-user>"
+    }
+  ]
+}

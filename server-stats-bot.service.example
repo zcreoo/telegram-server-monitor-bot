@@ -1,0 +1,17 @@
+[Unit]
+Description=Dual-Server Stats & Docker Control Telegram Bot
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=YOUR_LINUX_USER
+SupplementaryGroups=docker
+EnvironmentFile=/etc/server-stats-bot.env
+ExecStart=/usr/bin/python3 -u /usr/local/bin/server-stats-bot.py
+Restart=always
+RestartSec=5
+MemoryMax=64M
+
+[Install]
+WantedBy=multi-user.target

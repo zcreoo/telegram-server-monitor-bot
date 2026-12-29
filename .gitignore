@@ -1,0 +1,16 @@
+# Local secrets and config files
+*.env
+server-stats-bot.env
+apps.json
+server-stats-bot-apps.json
+*.service
+
+# Python & runtime artifacts
+__pycache__/
+*.py[cod]
+*.log
+*.bak*
+
+# OS files
+.DS_Store
+Thumbs.db
